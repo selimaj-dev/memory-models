@@ -8,17 +8,14 @@ struct ScopeCount
     void *item;
 };
 
-int scope_count(void *item, int is_alias)
+struct ScopeCount scope_count(void *item)
 {
     struct ScopeCount sc;
     sc.count = 0;
     sc.is_alias = 0;
     sc.item = item;
 
-    sc.count++;
-    sc.is_alias = is_alias;
-
-    return sc.count;
+    return sc;
 }
 
 void end_scope(struct ScopeCount *sc)
@@ -32,13 +29,11 @@ void end_scope(struct ScopeCount *sc)
 
 struct ScopeCount do_something()
 {
-    struct ScopeCount sc;
-    sc.count = 1;
-    sc.is_alias = 0;
-
-    sc.item = malloc(sizeof(int));
+    struct ScopeCount sc = scope_count((void *)malloc(sizeof(int)));
 
     *(int *)sc.item = 67;
+
+    sc.count = 1;
 
     end_scope(&sc);
 
